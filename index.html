@@ -613,7 +613,7 @@ body.open #grid{display:none}body.open #fv{display:block}
 #vpr{width:min(420px,60vw);height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}#vpr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C7A35A,#f3e2b8);transition:width .7s var(--out)}
 .vctl{display:flex;gap:10px}
 #vth button{transition:opacity .3s,outline-color .3s,transform .4s var(--out)}#vth button[aria-current=true]{transform:translateY(-3px);outline-color:#C7A35A}
-#vw.land #vth button{width:56px;height:42px}
+#vw.land #vth button{width:56px;height:42px}#vth{scrollbar-width:none;justify-content:safe center}#vth::-webkit-scrollbar{display:none}
 #vbe{color:#bdb6aa}#vbe b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#1769ff;color:#fff;font:700 10px Geist;margin-inline-end:6px;vertical-align:-4px}
 #vw.on .vtt>*{animation:vtin 1s var(--out) both}#vw.on #va{animation-delay:.08s}#vw.on #vm{animation-delay:.16s}
 @keyframes vtin{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
@@ -739,29 +739,29 @@ const B=(path)=>({be:path,land:true});
 const I=(k,n)=>Array.from({length:n},(_,i)=>`${k}-${i+1}`);
 const FOLDERS=[
  {id:'brand-identities',en:'Brand Identities',ar:'هويات بصرية',unit:'projects',c:['#E7A882','#C55A20'],items:[
-  P('ATHEEL','أثيل','Luxury furniture & décor identity · 2026',['#0B0B0B','#EDEDED','#8C8C8C'],0,I('atheel',4),'DgVs1FJjrF8'),
-  P('SULAF','سُلاف','Juice & beverages identity · Nonember Challenge',['#F25A12','#FFF6EC','#9DBB2A'],0,I('sulaf',3),'DfSb-Y5l7zI'),
-  P('OLIN','أولين','Specialty coffee & bakery identity · 2026',['#2A1A12','#E3CFAE','#8A5A3A'],0,I('olin',2),'',B('256611059/OLIN-Specialty-Coffee-Bakery')),
-  P('Yafiya','يافيا','Yemeni coffee brand · 2026',['#2B1B12','#F2EADF','#7A4A2A'],0,I('yafiya',6),'Dc_yPPFDjU3',{be:'255832387/-Yafiya-Yemeni-Coffee-Brand'}),
-  P('GROPPI','جروبي','Café & dessert brand identity',['#3A2A1C','#E8D3B0','#B08A5A'],0,I('groppi',6),'DbHLwfEjsPF',{be:'255833053/GROUBI-Caf-Dessert-Brand-Identity'}),
-  P('Matiz','ماتيز','Contemporary ceramics studio identity',['#2A1A12','#EFE3D2','#9A6A4A'],0,I('matiz',5),'DdIPQZ9ip3K',{be:'255833153/Matiz-is-a-contemporary-ceramics-studio'}),
-  P('El Arosa Tea','شاي العروسة','Brand identity redesign',['#B5121B','#FFF4E0','#F2C14E'],0,I('elarosa',4),'Da4jDPaDoD6',{be:'256612583/El-Arosa-Tea-Brand-Identity-Redesign'}),
+  P('ATHEEL','أثيل','Luxury furniture & décor identity · 2026',['#0B0B0B','#EDEDED','#8C8C8C'],0,I('atheel',6),'DgVs1FJjrF8'),
+  P('SULAF','سُلاف','Juice & beverages identity · Nonember Challenge',['#F25A12','#FFF6EC','#9DBB2A'],0,I('sulaf',18),'DfSb-Y5l7zI'),
+  P('OLIN','أولين','Specialty coffee & bakery identity · 2026',['#2A1A12','#E3CFAE','#8A5A3A'],0,I('olin',5),'',B('256611059/OLIN-Specialty-Coffee-Bakery')),
+  P('Yafiya','يافيا','Yemeni coffee brand · 2026',['#2B1B12','#F2EADF','#7A4A2A'],0,I('yafiya',15),'Dc_yPPFDjU3',{be:'255832387/-Yafiya-Yemeni-Coffee-Brand'}),
+  P('GROPPI','جروبي','Café & dessert brand identity',['#3A2A1C','#E8D3B0','#B08A5A'],0,I('groppi',10),'DbHLwfEjsPF',{be:'255833053/GROUBI-Caf-Dessert-Brand-Identity'}),
+  P('Matiz','ماتيز','Contemporary ceramics studio identity',['#2A1A12','#EFE3D2','#9A6A4A'],0,I('matiz',13),'DdIPQZ9ip3K',{be:'255833153/Matiz-is-a-contemporary-ceramics-studio'}),
+  P('El Arosa Tea','شاي العروسة','Brand identity redesign',['#B5121B','#FFF4E0','#F2C14E'],0,I('elarosa',12),'Da4jDPaDoD6',{be:'256612583/El-Arosa-Tea-Brand-Identity-Redesign'}),
   P('JOKHA','جوخا','Kashmiri fabrics identity · 2026',['#4A1622','#E9D2A6','#C08A5B']),
   P('Madeem','مَديم','Heritage dates identity · 2026',['#1C3024','#EFE6D2','#C7A35A']),
   P('Specialized Doors','الأبواب التخصصية','Contracting logo · 2026',['#121212','#F2F2F2','#8A8A8A']),
   P('Haitham Mark','علامة هيثم','Personal calligraphic mark',['#0B1530','#C9CED6','#7D8799'])]},
  {id:'logo-design',en:'Logo Design',ar:'تصميم شعارات',unit:'projects',c:['#D9C7A8','#6E5634'],items:[
-  P('Shawarma House','بيت الشاورما','Logo redesign concept · Logojulio 2026',['#C4481E','#FFF7F0','#F0702A'],0,I('shawarma',5),'DazjuJNDpbZ'),
-  P('Al Orman','الأورمان','Logo redesign concept · Logojulio 2026',['#12402C','#E9E4DA','#6E8B4A'],0,I('orman',3),'DbXSsA4lxrl'),
+  P('Shawarma House','بيت الشاورما','Logo redesign concept · Logojulio 2026',['#C4481E','#FFF7F0','#F0702A'],0,I('shawarma',9),'DazjuJNDpbZ'),
+  P('Al Orman','الأورمان','Logo redesign concept · Logojulio 2026',['#12402C','#E9E4DA','#6E8B4A'],0,I('orman',6),'DbXSsA4lxrl'),
   P('Misr Spinning','مصر للغزل والنسيج','Logo redesign concept · Logojulio 2026',['#2A0D0D','#F4F1EF','#B3262E'],0,I('misr',4),'Daqswzrjl2H'),
   P('Kiriazi','كريازي','Logo redesign concept · Logojulio 2026',['#0B5A34','#F1EEE8','#F2D21B'],0,I('kiriazi',2),'DagcmW7DrDV'),
   P('Rashidi El Mizan','رشيدي الميزان','Logo redesign concept · Logojulio 2026',['#D90A24','#F3F2F2','#4A0A14'],0,I('rashidi',5),'DagdJj1joHM'),
   P('Juhayna','جهينة','Logo redesign concept · Logojulio 2026',['#1B3FA8','#FFFFFF','#6DBE3A'],0,I('juhayna',2),'DaWMdpWusmu'),
   P('Omar Effendi','عمر أفندي','Logo redesign concept · Logojulio 2026',['#3A3A38','#F1EEE9','#8A867E'],0,I('omar',2),'DabOvs7Dsie'),
   P('Sednaoui','صيدناوي','Logo redesign concept · Logojulio 2026',['#8A6A3C','#F3EEE6','#C2A06A'],0,I('sednaoui',1),'DajLOCeDJed'),
-  P('Waqar','وقار','Luxury perfume logo',['#F1E6DA','#1A1A1A','#C9A98A'],0,I('waqar',1),'',B('255834245/-Luxury-Perfume-Logo-Design')),
+  P('Waqar','وقار','Luxury perfume logo',['#F1E6DA','#1A1A1A','#C9A98A'],0,I('waqar',2),'',{be:'255834245/-Luxury-Perfume-Logo-Design'}),
   P('Danube','الدانوب','Logo redesign & evolution',['#5BB84E','#FFFFFF','#2E6B2A'],0,I('danube',5),'Dav-1sEjmOX',{be:'255833633/Danube-Logo-Redesign-Evolution'}),
-  P('Mandi Aljanoub','مندي الجنوب','Restaurant logo design',['#2A1E16','#F1D9B8','#9C4A2A'],0,I('mandi',1),'',B('255833423/Mandi-Aljanoub-Logo-Design'))]},
+  P('Mandi Aljanoub','مندي الجنوب','Restaurant logo design',['#2A1E16','#F1D9B8','#9C4A2A'],0,I('mandi',4),'',B('255833423/Mandi-Aljanoub-Logo-Design'))]},
  {id:'brand-guidelines',en:'Brand Guidelines',ar:'أدلة الهوية',unit:'projects',c:['#C9D29A','#6E7A23'],items:[
   P('JOKHA Guide','دليل جوخا','Brand guide · PDF + SVG',['#E9D2A6','#4A1622','#C08A5B']),
   P('Madeem Guide','دليل مَديم','Brand guide · 2026',['#EFE6D2','#1C3024','#C7A35A'])]},
@@ -780,21 +780,21 @@ const FOLDERS=[
  {id:'saudi-cities',en:'City Lettering',ar:'حروفيات المدن',unit:'series',c:['#E2BE86','#7A4A22'],items:[
   P('Makkah','مكة المكرمة','City calligraphy & social design · 2026',['#1A120C','#F3E6CF','#C9832F'],0,I('makkah',3),'DeCISgHCmAP'),
   P('Jeddah','جدة','City calligraphy & social design · 2026',['#0D2B5E','#FFFFFF','#6FA59A'],0,I('jeddah',3),'Dd9pUmzERLA'),
-  P('Sanaa','صنعاء','City lettering · 2026',['#13257A','#E6ECF7','#8EA3D9'],0,I('sanaa',3),'Ddt5KtcjtLR',{be:'256610639/-SANAA'}),
+  P('Sanaa','صنعاء','City lettering · 2026',['#13257A','#E6ECF7','#8EA3D9'],0,I('sanaa',4),'Ddt5KtcjtLR',{be:'256610639/-SANAA'}),
   P('Taiz','تعز','City lettering & poster · 2026',['#1B3A9A','#F2F4FA','#6F86C9'],0,I('taiz',3),'DdqviRxl9xv',{be:'256163375/-TAIZ'})]},
  {id:'advertising-social',en:'Advertising & Social',ar:'إعلانات وسوشال ميديا',unit:'series',c:['#E88D86','#A7262A'],items:[
   P('iPhone 18 Pro Max','آيفون 18 برو ماكس','Product advertising concept',['#1A0508','#F1D5DA','#C2304A'],0,I('iphone',3),'DeH6-MUDk9j'),
-  P('10 Professional Habits','10 عادات ترفع قيمتك المهنية','Infographic carousel',['#0D1F7A','#FFFFFF','#2FC7A8'],0,I('habits',5),'Dd4cKMVDuOi',{be:'256609981/10-10-Professional-Habits'}),
+  P('10 Professional Habits','10 عادات ترفع قيمتك المهنية','Infographic carousel',['#0D1F7A','#FFFFFF','#2FC7A8'],0,I('habits',12),'Dd4cKMVDuOi',{be:'256609981/10-10-Professional-Habits'}),
   P('Color Psychology','سيكولوجية الألوان','Color in branding · social series',['#3A2018','#F3EAE2','#1E3FA0'],0,I('colors',2),'DZmqdb_uOef'),
   P('September 26','26 سبتمبر','National day poster',['#120606','#F2F2F2','#C8141E'],0,I('sept26',2),'DdwxaA1jkgH'),
   P('Make an Impact','اصنع الأثر','Typographic social design',['#2A0A14','#FBE9DC','#E8555A'],0,I('impact',2),'DdypNnrjrQy',{land:true}),
   P('Frankly','فرانكلي','Opening banner · line art',['#F1D348','#111111','#E8452C']),
   P('Stock Analysis','تحليل الأسهم','Snapchat video series',['#0C0C0C','#FFFC00','#F2F2F2'])]},
  {id:'web-digital',en:'Web & Digital',ar:'مواقع وتجارب رقمية',unit:'projects',c:['#8ED0CF','#22706F'],items:[
-  P('YourMark','يور مارك','Brand designer profile · social',['#0A2A8A','#F2F2F2','#26FF1A'],0,I('ym3d',1),'',B('250978947/YourMark-Brand-Designer-Profile')),
+  P('YourMark','يور مارك','Brand designer profile · social',['#0A2A8A','#F2F2F2','#26FF1A'],0,I('ym3d',6),'',B('250978947/YourMark-Brand-Designer-Profile')),
   P('ON SET','أون سِت','Production site rebuild',['#111111','#EDE7DD','#D4442E'])]},
  {id:'type-experiments',en:'Type & Experiments',ar:'تايبوغرافي وتجارب',unit:'series',c:['#B7AEDB','#5B4E9E'],items:[
-  P('Instagram in Arabic','انستقرام بالعربي','Arabic logotype study',['#5A1FA0','#FFFFFF','#F0567A'],0,I('instagram-ar',1),'DcH4Cvhiv5x'),
+  P('Instagram in Arabic','انستقرام بالعربي','Arabic logotype study',['#5A1FA0','#FFFFFF','#F0567A'],0,I('instagram-ar',2),'DcH4Cvhiv5x'),
   P('Horse Mark','الحصان','Calligraphic horse study',['#0B1530','#C9CED6','#5E6A86']),
   P('Arabic Lettering','حروفيات','Type experiments',['#F1ECE2','#1A1A1A','#B23A2A'])]},
  {id:'about-contact',en:'About & Contact',ar:'نبذة وتواصل',about:true,sub:'Riyadh, Saudi Arabia',c:['#C9C7C2','#6E6C68'],items:[]}
@@ -826,7 +826,7 @@ const AR=()=>LANG==='ar',t=(e,a)=>AR()?a:e,N=o=>AR()?(o.ar||o.en):o.en,N2=o=>AR(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const IMGSZ={"atheel-1":[936,1170],"atheel-2":[936,1170],"atheel-3":[936,1170],"atheel-4":[936,1170],"colors-1":[1080,1350],"colors-2":[1080,1350],"danube-1":[1080,1350],"danube-2":[1080,1350],"danube-3":[1080,1350],"danube-4":[1080,1350],"danube-5":[1080,1350],"elarosa-1":[1080,1350],"elarosa-2":[1080,1350],"elarosa-3":[1080,1350],"elarosa-4":[1080,1350],"groppi-1":[1080,1350],"groppi-2":[1080,1350],"groppi-3":[1080,1350],"groppi-4":[1080,1350],"groppi-5":[1080,1350],"groppi-6":[1080,1350],"habits-1":[1080,1350],"habits-2":[1080,1350],"habits-3":[1080,1350],"habits-4":[1080,1350],"habits-5":[1080,1350],"impact-1":[1440,810],"impact-2":[1440,810],"instagram-ar-1":[1080,1350],"iphone-1":[936,1170],"iphone-2":[936,1170],"iphone-3":[936,1170],"jeddah-1":[936,1170],"jeddah-2":[936,1170],"jeddah-3":[936,1170],"juhayna-1":[1080,1350],"juhayna-2":[1080,1350],"kiriazi-1":[1080,1350],"kiriazi-2":[1080,1350],"makkah-1":[936,1170],"makkah-2":[936,1170],"makkah-3":[936,1170],"mandi-1":[724,565],"matiz-1":[1080,1350],"matiz-2":[1080,1350],"matiz-3":[1080,1350],"matiz-4":[1080,1350],"matiz-5":[1080,1350],"misr-1":[1080,1350],"misr-2":[1080,1350],"misr-3":[1080,1350],"misr-4":[1080,1350],"olin-1":[1135,639],"olin-2":[1135,612],"omar-1":[1080,1350],"omar-2":[1080,1350],"orman-1":[1080,1350],"orman-2":[1080,1350],"orman-3":[1080,1350],"rashidi-1":[1080,1350],"rashidi-2":[1080,1350],"rashidi-3":[1080,1350],"rashidi-4":[1080,1350],"rashidi-5":[1080,1350],"sanaa-1":[1080,1350],"sanaa-2":[1080,1350],"sanaa-3":[1080,1350],"sednaoui-1":[1000,1250],"sept26-1":[1080,1350],"sept26-2":[1080,1350],"shawarma-1":[1080,1350],"shawarma-2":[1080,1350],"shawarma-3":[1080,1350],"shawarma-4":[1080,1350],"shawarma-5":[1080,1350],"sulaf-1":[936,1170],"sulaf-2":[936,1170],"sulaf-3":[936,1170],"taiz-1":[1080,1350],"taiz-2":[1080,1350],"taiz-3":[1080,1350],"waqar-1":[724,548],"yafiya-1":[1080,1440],"yafiya-2":[1440,810],"yafiya-3":[1440,810],"yafiya-4":[1440,810],"yafiya-5":[1440,810],"yafiya-6":[1440,810],"ym3d-1":[748,604]};
+const IMGSZ={"atheel-1":[1080,1350],"atheel-2":[1080,1350],"atheel-3":[1080,1350],"atheel-4":[1074,1342],"atheel-5":[1080,1350],"atheel-6":[1080,1350],"colors-1":[1080,1350],"colors-2":[1080,1350],"danube-1":[1080,1350],"danube-2":[1080,1350],"danube-3":[1080,1350],"danube-4":[1080,1350],"danube-5":[1080,1350],"elarosa-1":[1080,1350],"elarosa-10":[1080,1350],"elarosa-11":[1074,1342],"elarosa-12":[1080,1350],"elarosa-2":[1080,1350],"elarosa-3":[1080,1350],"elarosa-4":[1074,1342],"elarosa-5":[1080,1350],"elarosa-6":[1080,1350],"elarosa-7":[1080,1350],"elarosa-8":[1080,1350],"elarosa-9":[1080,1350],"groppi-1":[1080,1350],"groppi-10":[1080,1350],"groppi-2":[1080,1350],"groppi-3":[1080,1350],"groppi-4":[1080,1350],"groppi-5":[1080,1350],"groppi-6":[1080,1350],"groppi-7":[1080,1350],"groppi-8":[1080,1350],"groppi-9":[1080,1350],"habits-1":[1080,1350],"habits-10":[1080,1350],"habits-11":[1080,1350],"habits-12":[1080,1350],"habits-2":[1080,1350],"habits-3":[1080,1350],"habits-4":[1080,1350],"habits-5":[1080,1350],"habits-6":[1080,1350],"habits-7":[1080,1350],"habits-8":[1080,1350],"habits-9":[1080,1350],"impact-1":[1440,810],"impact-2":[1440,810],"instagram-ar-1":[1080,1350],"instagram-ar-2":[1074,1342],"iphone-1":[1074,1342],"iphone-2":[1080,1350],"iphone-3":[1080,1350],"jeddah-1":[1080,1350],"jeddah-2":[1080,1350],"jeddah-3":[1080,1350],"juhayna-1":[1080,1350],"juhayna-2":[1080,1350],"kiriazi-1":[1080,1350],"kiriazi-2":[1080,1350],"makkah-1":[1080,1350],"makkah-2":[1080,1350],"makkah-3":[1080,1350],"mandi-1":[1400,707],"mandi-2":[1400,707],"mandi-3":[1400,707],"mandi-4":[1080,1446],"matiz-1":[1080,1350],"matiz-10":[1080,1350],"matiz-11":[1080,1350],"matiz-12":[1080,1350],"matiz-13":[1080,1350],"matiz-2":[1074,1342],"matiz-3":[1080,1350],"matiz-4":[1080,1350],"matiz-5":[1080,1350],"matiz-6":[1080,1350],"matiz-7":[1080,1350],"matiz-8":[1080,1350],"matiz-9":[1080,1350],"misr-1":[1080,1350],"misr-2":[1080,1350],"misr-3":[1080,1350],"misr-4":[1080,1350],"olin-1":[1400,788],"olin-2":[1400,788],"olin-3":[1400,788],"olin-4":[1400,788],"olin-5":[1400,788],"omar-1":[1080,1350],"omar-2":[1080,1350],"orman-1":[1080,1350],"orman-2":[1080,1350],"orman-3":[1080,1350],"orman-4":[1080,1350],"orman-5":[1080,1350],"orman-6":[1080,1350],"rashidi-1":[1080,1350],"rashidi-2":[1080,1350],"rashidi-3":[1080,1350],"rashidi-4":[1080,1350],"rashidi-5":[1080,1350],"sanaa-1":[1080,1350],"sanaa-2":[1080,1350],"sanaa-3":[1080,1350],"sanaa-4":[1074,1342],"sednaoui-1":[1000,1250],"sept26-1":[1080,1350],"sept26-2":[1080,1350],"shawarma-1":[1080,1350],"shawarma-2":[1080,1350],"shawarma-3":[1080,1350],"shawarma-4":[1080,1350],"shawarma-5":[1080,1350],"shawarma-6":[1080,1350],"shawarma-7":[1080,1350],"shawarma-8":[1080,1350],"shawarma-9":[1080,1350],"sulaf-1":[1080,1351],"sulaf-10":[1080,1352],"sulaf-11":[1080,1352],"sulaf-12":[1080,1352],"sulaf-13":[1080,1352],"sulaf-14":[1080,1351],"sulaf-15":[1080,1351],"sulaf-16":[1080,1352],"sulaf-17":[1080,1352],"sulaf-18":[1080,1351],"sulaf-2":[1080,1351],"sulaf-3":[1080,1351],"sulaf-4":[1080,1352],"sulaf-5":[1080,1352],"sulaf-6":[1080,1352],"sulaf-7":[1080,1352],"sulaf-8":[1080,1351],"sulaf-9":[1080,1351],"taiz-1":[1080,1350],"taiz-2":[1080,1350],"taiz-3":[1080,1350],"waqar-1":[1080,1350],"waqar-2":[1080,1350],"yafiya-1":[1080,1440],"yafiya-10":[1440,810],"yafiya-11":[1440,810],"yafiya-12":[1440,810],"yafiya-13":[1440,810],"yafiya-14":[1440,810],"yafiya-15":[1440,810],"yafiya-2":[1440,810],"yafiya-3":[1440,810],"yafiya-4":[1440,810],"yafiya-5":[1440,810],"yafiya-6":[1440,810],"yafiya-7":[1440,810],"yafiya-8":[1440,810],"yafiya-9":[1440,810],"ym3d-1":[1400,788],"ym3d-2":[1400,788],"ym3d-3":[1400,788],"ym3d-4":[1400,788],"ym3d-5":[1400,788],"ym3d-6":[1400,788]};
 const isz=(p,k=0)=>{if(!p.imgs)return null;const im=p.imgs[k%p.imgs.length];return IMGSZ[im]||(p.sz&&p.sz[k%p.imgs.length])||[4,5]};const ratio=(p,k=0)=>{const z=isz(p,k);return z?z[1]/z[0]:2/3};const arcss=(p,k=0)=>{const z=isz(p,k);return z?`aspect-ratio:${z[0]}/${z[1]}`:''};
 const pages=p=>p.imgs?p.imgs.length:Math.min(p.pp||6,6);
 const hasImg=f=>f.items.some(p=>p.imgs&&!p.land);
@@ -1014,9 +1014,9 @@ $('#vfs').addEventListener('click',()=>{try{document.fullscreenElement?document.
 vs.addEventListener('scroll',upd,{passive:true});vw.addEventListener('scroll',()=>{if(vw.scrollLeft||vw.scrollTop){vw.scrollLeft=0;vw.scrollTop=0}},{passive:true});
 let vgT=0,vBusy=false;
 function vto(j,smooth=true){const n=pages(VP);j=Math.max(0,Math.min(n-1,j));clearTimeout(vgT);vs.style.scrollSnapType='none';vs.scrollTo({left:vs.clientWidth*j,behavior:smooth&&!RM?'smooth':'auto'});vgT=setTimeout(()=>{vs.scrollLeft=vs.clientWidth*j;vs.style.scrollSnapType='';upd()},smooth&&!RM?650:30)}
-function vproj(d,page){if(vBusy||!F||F.items.length<2)return;vBusy=true;const ni=(VPI+d+F.items.length)%F.items.length,o=d>0?40:-40,done=()=>{vBusy=false};
- const go=()=>{openV(ni,page==='last'?pages(F.items[ni])-1:0);vs.animate?vs.animate([{opacity:0,transform:`translateX(${o}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'}).finished.then(done,done):done()};
- vs.animate?vs.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-o}px)`}],{duration:240,easing:'ease-in'}).finished.then(go,go):go()}
+function vproj(d,page){if(vBusy||!F||F.items.length<2)return;vBusy=true;const ni=(VPI+d+F.items.length)%F.items.length,o=d>0?40:-40,done=()=>{vBusy=false},aft=(a,ms,f)=>Promise.race([a.finished.catch(()=>{}),new Promise(r=>setTimeout(r,ms))]).then(f);
+ const go=()=>{openV(ni,page==='last'?pages(F.items[ni])-1:0);vs.animate?aft(vs.animate([{opacity:0,transform:`translateX(${o}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'}),520,done):done()};
+ vs.animate?aft(vs.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-o}px)`}],{duration:240,easing:'ease-in'}),320,go):go()}
 const vgo=d=>{if(!VP)return;const n=pages(VP),i=Math.max(0,Math.round(vs.scrollLeft/vs.clientWidth)),j=i+d;tone(1200,.04,.02);if(j<0)vproj(-1,'last');else if(j>=n)vproj(1);else vto(j)};
 $('#vp').addEventListener('click',()=>vgo(-1));$('#vnx').addEventListener('click',()=>vgo(1));
 function fillCS(p){const c=p.cs,S=(h,x)=>`<section><span class="mono">${h}</span>${x}</section>`;$('#csi').innerHTML=`<h3>${esc(N(p))}<span class="ar">${esc(N2(p))}</span></h3>`+S(t('Overview','نظرة عامة'),`<p>${esc(t(...c.o))}</p>`)+(c.c?S(t('Concept','الفكرة'),`<p>${esc(t(...c.c))}</p>`):'')+S(t('Deliverables','المخرجات'),`<ul>${c.d.map(d=>`<li>${esc(t(...d))}</li>`).join('')}</ul>`)+S(t('Credits','الفريق'),`<p>${esc(t(...c.k))}</p>`)+`<a class="btn pri" href="#start" id="csgo">${t('Start a similar project','ابدأ مشروعًا مشابهًا')}</a>`;$('#csgo').addEventListener('click',e=>{e.preventDefault();closeV();if(document.body.classList.contains('open'))$('#back').click();setTimeout(()=>{$('#bm').value=t('A project like ','مشروع مثل ')+N(p)+'. ';$('#bm').dispatchEvent(new Event('input',{bubbles:true}));$('#start').scrollIntoView({behavior:RM?'auto':'smooth'})},80)})}
