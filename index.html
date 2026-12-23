@@ -295,9 +295,29 @@ kbd{font:500 10px "Geist Mono";border:1px solid var(--line);border-radius:5px;pa
 .fd.pk .pg:nth-child(2){transform:translate(7%,-24%) rotate(4deg) scale(.97)}
 .fd.pk .pg:nth-child(3){transform:translate(0,-12%)}
 .fd.up{transition-delay:var(--d,0ms)}
+.vtog{display:flex;justify-content:flex-end;gap:4px;margin:0 0 22px;margin-inline-start:auto;width:max-content;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--soft)}
+.vtog button{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:99px;font-size:13px;color:var(--mut);transition:background .35s,color .35s}.vtog svg{fill:currentColor}
+.vtog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#folders.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 22px}
+.gc{display:block;text-align:start;color:inherit;width:100%;-webkit-tap-highlight-color:transparent}
+.gc.up{transition-delay:var(--d,0ms)}
+.gcv{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c1) 22%,var(--soft));box-shadow:0 0 0 1px var(--line),0 22px 44px -28px var(--shd)}
+.gcv>img,.gcv>svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--out),filter .6s}
+.gcv.mat{background:linear-gradient(155deg,var(--c1),var(--c2));display:grid;place-items:center}
+.gpg{position:relative;width:78%;aspect-ratio:3/2}.gpg i{position:absolute;inset:0;border-radius:4px;overflow:hidden;box-shadow:0 14px 26px -10px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.25);transition:transform .9s var(--out)}.gpg i svg{width:100%;height:100%;display:block}.gpg i:first-child{transform:translate(4%,-30%) rotate(5deg) scale(.92)}.gpg i:last-child{transform:translate(-3%,18%) rotate(-3deg)}
+@media(hover:hover){.gc:hover .gpg i:first-child{transform:translate(8%,-42%) rotate(8deg) scale(.92)}.gc:hover .gpg i:last-child{transform:translate(-5%,24%) rotate(-5deg)}}
+.gcv:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.gcn{position:absolute;top:10px;inset-inline-start:10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:rgba(10,10,10,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gcm{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 2px 0}
+.gct{display:grid;gap:2px;min-width:0}.gct b{font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.25}.gct .ar{font-size:13px;color:var(--mut)}
+.gca{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14);transition:transform .5s var(--out)}.gca svg{width:13px;height:13px}
+[dir=rtl] .gca svg{transform:scaleX(-1)}
+@media(hover:hover){.gc:hover .gcv>img,.gc:hover .gcv>svg{transform:scale(1.05)}.gc:hover .gca{transform:rotate(-45deg)}[dir=rtl] .gc:hover .gca{transform:rotate(45deg)}}
+.gc:active .gcv{transform:scale(.98);transition:transform .2s}
+@media(max-width:640px){#folders.grid{grid-template-columns:1fr 1fr;gap:22px 12px}.gcv{border-radius:11px}.gct b{font-size:14px}.gct .ar{font-size:12px}.gca{width:28px;height:28px}.gcn{top:8px;inset-inline-start:8px;font-size:9px;padding:4px 7px}.vtog{margin-bottom:16px}}
 @media(hover:hover){.fd:hover .fr{transform:rotateX(-64deg)}.fd:hover .hint{opacity:0}.fd:hover .pg:nth-child(1){transform:translate(-9%,-30%) rotate(-6deg) scale(.94)}.fd:hover .pg:nth-child(2){transform:translate(7%,-24%) rotate(4deg) scale(.97)}.fd:hover .pg:nth-child(3){transform:translate(0,-12%)}}
 </style>
-<div class="wrap" id="work"><div id="folders"></div></div>
+<div class="wrap" id="work"><div class="vtog" id="vtog" role="group" aria-label="View"><button type="button" data-v="grid"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2"/><rect x="8" y="1" width="5" height="5" rx="1.2"/><rect x="1" y="8" width="5" height="5" rx="1.2"/><rect x="8" y="8" width="5" height="5" rx="1.2"/></svg><span data-i="vgrid">Grid</span></button><button type="button" data-v="folders"><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><path d="M1 3.2C1 2.5 1.5 2 2.2 2h3.3l1.4 1.5h5.9c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2H2.2C1.5 12.5 1 12 1 11.3z"/></svg><span data-i="vfold">Folders</span></button></div><div id="folders"></div></div>
 
 <!-- INSTAGRAM -->
 <style>
@@ -873,7 +893,11 @@ function sheets(f){if(f.about)return[[aboutPage(0),t('Bio','نبذة'),'TXT'],[a
  const it=f.items.slice(0,3);while(it.length<3)it.push(f.items[it.length%f.items.length]);
  return it.reverse().map((p,j)=>[page(p,p.imgs?0:(j*2)%6),N(p),cnt(p)])}
 const touch=matchMedia('(hover:none)').matches;
-function renderFolders(){
+let HV=(()=>{try{return localStorage.getItem('hk-view')||'grid'}catch(_){return 'grid'}})();
+function gcover(f){const p=f.items.find(p=>p.imgs);if(p&&!f.about)return[page(p,0),''];const h=(f.about?aboutPage(0):page(f.items[0],0)).replace('xMidYMid slice','xMidYMid meet');return[`<div class="gpg"><i>${h}</i><i>${f.about?aboutPage(1):page(f.items[1]||f.items[0],2).replace('xMidYMid slice','xMidYMid meet')}</i></div>`,' mat']}
+function renderFolders(){$$('#vtog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===HV));$('#folders').classList.toggle('grid',HV==='grid');
+ if(HV==='grid'){$('#folders').innerHTML=FOLDERS.map((f,i)=>`<button type="button" class="gc up${HB?' in':''}" data-id="${f.id}" style="--c1:${f.c[0]};--c2:${f.c[1]};--d:${(i%4)*70}ms"><div class="gcv${gcover(f)[1]}">${gcover(f)[0]}<span class="gcn mono">${esc(unitLbl(f))}</span></div><div class="gcm"><span class="gct"><b>${esc(N(f))}</b><span class="ar">${esc(N2(f))}</span></span><span class="gca" aria-hidden="true">${arrow}</span></div></button>`).join('');
+  $$('.gc').forEach(g=>{g.addEventListener('click',()=>go(g.dataset.id));g.addEventListener('mouseenter',()=>rustle(.12,.025))});return}
  $('#folders').innerHTML=FOLDERS.map((f,i)=>`<div class="fd up${HB?' in':''}" data-id="${f.id}" style="--c1:${f.c[0]};--c2:${f.c[1]};--d:${(i%4)*90}ms">
  <div class="bk"></div><div class="sh">${sheets(f).map(([s,n,m])=>`<div class="pg">${s}<div class="pl"><span>${esc(n)}</span><i>${esc(m)}</i></div></div>`).join('')}</div>
  <button class="fr" aria-label="${esc(N(f))}: ${t('press Space to peek, Enter to open','مسافة للمعاينة، Enter للفتح')}"><span class="hint">${t('اضغط ضغطة مزدوجة لفتح المجلد','اضغط ضغطة مزدوجة لفتح المجلد')}</span><span class="ft"><b>${esc(N(f))}</b><span class="ar">${esc(N2(f))}</span><span class="mono">${esc(unitLbl(f))}</span></span><span class="go">${arrow}</span></button></div>`).join('');
@@ -885,6 +909,7 @@ function renderFolders(){
   fd.querySelector('.fr').addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();fd.classList.toggle('pk');rustle(.18,.035)}if(e.key==='Enter'){e.preventDefault();go(id)}});
   fd.querySelector('.fr').addEventListener('blur',()=>fd.classList.remove('pk'));
  })}
+$('#vtog').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===HV)return;HV=b.dataset.v;try{localStorage.setItem('hk-view',HV)}catch(_){}const fo=$('#folders');const swap=()=>{renderFolders();$$('#folders .up').forEach(x=>x.classList.add('in'))};if(document.startViewTransition&&!RM)document.startViewTransition(swap);else swap();tone(HV==='grid'?880:660,.05,.02)});
 const link=n=>(CONTACT.find(c=>c[0]===n)||[])[3];
 $('#ctaWA').href=$('#endWA').href=link('WhatsApp');$('#ctaIG').href=IG.url;$('#ctaCV').href=link('CV');
 let FEAT=[];
@@ -1187,7 +1212,7 @@ let lt0;$('#ln').addEventListener('input',()=>{clearTimeout(lt0);lt0=setTimeout(
 $('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const d=DIRS[+b.dataset.d],nm=$('#ln').value.trim()||'';const c=$('#c2');if(!c.checked){c.checked=true}if(nm)$('#bc').value=nm;$('#bm').value=`${t('Logo direction: ','اتجاه الشعار: ')}${t(...d)}${nm?' — '+nm:''}. `+$('#bm').value;$('#bm').dispatchEvent(new Event('input',{bubbles:true}));wgo(0,true);$('#brief').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});tone(800,.1,.04)});
 
 /* ---------- language ---------- */
-const I18N={nm:'<b>هيثم الخليدي</b><span class="ar">Haitham Alkhalidi</span>',role:'مصمم هويات وجرافيك',nW:'الأعمال',nI:'إنستغرام',nS:'ابدأ مشروعك',nC:'تواصل',
+const I18N={vgrid:'شبكة',vfold:'مجلدات',nm:'<b>هيثم الخليدي</b><span class="ar">Haitham Alkhalidi</span>',role:'مصمم هويات وجرافيك',nW:'الأعمال',nI:'إنستغرام',nS:'ابدأ مشروعك',nC:'تواصل',
  h1:'أعمال مختارة في ملفات.<span class="ar">Selected work, filed.</span>',lead:'هويات بصرية وشعارات وحملات ومحتوى بصري، بإتقان من الرياض.<span class="ar">Brand identities, logos, campaigns and visual content — crafted in Riyadh.</span>',
  cWA:'<i></i>ابدأ مشروعك · <span class="ar">Start a project</span>',cCV:'السيرة الذاتية ↗',brh:'علامات ومشاريع · <span class="ar">Brands &amp; projects</span>',igh:'من إنستغرام<span class="ar">From Instagram</span>',
  sth:'ابدأ مشروعك<span class="ar">Start a project</span>',stp:'اختر باقة أو احكِ لي عن علامتك — يوصلني الموجز مباشرة على واتساب.<span class="ar">Pick a package or tell me about your brand — the brief lands straight in my WhatsApp.</span>',
@@ -1261,7 +1286,7 @@ $('#srch').addEventListener('click',openCmd);
 const cu=$('#cur'),cuT=$('#curT'),cuD=$('#curD'),cuR=cu.querySelector('.rg');
 if(matchMedia('(pointer:fine)').matches&&!RM){document.documentElement.classList.add('cno');
  let mx=-200,my=-200,rx=-200,ry=-200,vx=0,vy=0,tgt=null,lbl='',lastLbl='';
- const LBL=t=>{if(t.closest('.fd'))return t.closest('.go')?t2('Open','افتح'):t2('Peek','اطّلع');if(t.closest('#vs figure.cur>div.im'))return t.closest('.zm')?t2('Fit','ملاءمة'):t2('Zoom','تكبير');if(t.closest('.tile,.wk,.fi,#spcard,.igp,#vs figure'))return t2('View','شاهد');if(t.closest('.sk'))return t2('Drag','اسحب');if(t.closest('#lc'))return tool==='draw'?t2('Pour','اسكب'):t2('Swirl','حرّك');if(t.closest('#cupB'))return t2('Latte','قهوتك');if(t.closest('.brr button,#brd button'))return t2('Explore','استكشف');return ''};
+ const LBL=t=>{if(t.closest('.gc'))return t2('Open','افتح');if(t.closest('.fd'))return t.closest('.go')?t2('Open','افتح'):t2('Peek','اطّلع');if(t.closest('#vs figure.cur>div.im'))return t.closest('.zm')?t2('Fit','ملاءمة'):t2('Zoom','تكبير');if(t.closest('.tile,.wk,.fi,#spcard,.igp,#vs figure'))return t2('View','شاهد');if(t.closest('.sk'))return t2('Drag','اسحب');if(t.closest('#lc'))return tool==='draw'?t2('Pour','اسكب'):t2('Swirl','حرّك');if(t.closest('#cupB'))return t2('Latte','قهوتك');if(t.closest('.brr button,#brd button'))return t2('Explore','استكشف');return ''};
  const t2=(e,a)=>AR()?a:e;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;cu.classList.remove('off');const t=e.target instanceof Element?e.target:null;if(!t)return;
   lbl=LBL(t);if(lbl!==lastLbl){if(lbl)cuT.textContent=lbl;lastLbl=lbl}cu.classList.toggle('lab',!!lbl);
